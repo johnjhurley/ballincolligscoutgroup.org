@@ -80,14 +80,6 @@ window.groupEvents = [
         description: "Open Night for new members and parents to learn about the Scout Group and its activities."
     },
     {
-        date: "2026-12-03",
-        endDate: "2026-12-03",
-        title: "Ballincollig Leaders Meeting",
-        type: "Group",
-        location: "Ballincollig Scout Den",
-        description: "Meeting for Scout Leaders to discuss upcoming events and activities."
-    },
-    {
         date: "2026-11-28",
         endDate: "2026-11-29",
         title: "Scout Section Overnight",
