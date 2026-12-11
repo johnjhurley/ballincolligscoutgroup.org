@@ -2003,3 +2003,38 @@ img {
         white-space: normal;
     }
 }
+
+/* News page – 12 Days of Christmas Draw */
+.draw-content {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.draw-prizes {
+  padding: 24px 28px;
+  background: #f5f8f5;
+  border-radius: 12px;
+}
+
+.draw-prizes h3 {
+  margin-top: 0;
+}
+
+.draw-prizes ol,
+.draw-prizes ul {
+  margin: 0 0 16px;
+  padding-left: 20px;
+}
+
+.draw-prizes li {
+  margin-bottom: 6px;
+}
+
+@media (max-width: 800px) {
+  .draw-content {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
