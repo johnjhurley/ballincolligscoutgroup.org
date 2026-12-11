@@ -2038,3 +2038,34 @@ img {
     gap: 24px;
   }
 }
+
+/* Parent Hub – Beaver guide */
+.badge-table td:first-child {
+  font-weight: 700;
+  white-space: nowrap;
+  padding-right: 20px;
+}
+
+.badge-table td:last-child {
+  color: inherit;
+  font-weight: 400;
+  white-space: normal;
+}
+
+.resource-list li {
+  margin-bottom: 8px;
+}
+
+@media (max-width: 600px) {
+  .badge-table td:first-child {
+    white-space: normal;
+  }
+}
+
+.resource-list a,
+.text-link {
+  color: var(--green);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
