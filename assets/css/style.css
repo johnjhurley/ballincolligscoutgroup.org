@@ -1951,3 +1951,55 @@ img {
   .homepage-flyers-grid { grid-template-columns: 1fr; gap: 24px; }
   .flyer-card > a img { height: auto; max-height: 540px; }
 }
+
+
+/* =========================================================
+   PARENT HUB – MEETING TIMES TABLE
+   ========================================================= */
+
+.table-wrap {
+    overflow-x: auto;
+    margin: 24px 0 12px;
+}
+
+.times-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-top: 1px solid var(--ink);
+}
+
+.times-table th,
+.times-table td {
+    padding: 12px 14px 12px 0;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+}
+
+.times-table th {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.times-table td:last-child {
+    color: var(--green);
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.info-card ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+@media (max-width: 600px) {
+    .times-table th,
+    .times-table td {
+        padding-right: 8px;
+        font-size: 14px;
+    }
+
+    .times-table td:last-child {
+        white-space: normal;
+    }
+}
