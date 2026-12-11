@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Gear Store | 49th Cork Ballincollig Scout Group</title>
+    <meta name="description" content="Check 49th Cork Group gear in and out: tents, stoves, rucksacks and hiking kit." />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="icon" type="image/png" href="assets/images/logo.png" />
+    <link rel="apple-touch-icon" href="assets/images/logo.png" />
+
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TFGM9BR9"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="index.html"
+          ><img src="assets/images/logo.png" alt="49th Cork logo" /><span
+            ><strong>49th Cork</strong
+            ><small>Ballincollig Scout Group</small></span
+          ></a
+        ><button class="menu-toggle" aria-label="Open menu">☰</button>
+        <nav class="nav">
+          <a class="" href="index.html">Home</a
+          ><a class="" href="about.html">About</a>
+          <div class="nav-sections">
+            <button class="sections-toggle" type="button" aria-expanded="false">
+              Sections <span aria-hidden="true">▾</span>
+            </button>
+            <div class="sections-menu">
+              <a href="beavers.html">Beavers</a>
+              <a href="cubs.html">Cubs</a>
+              <a href="scouts.html">Scouts</a>
+              <a href="ventures.html">Ventures</a>
+              <a href="rovers.html">Rovers</a>
+            </div>
+          </div>
+          <a class="" href="events.html">News</a
+          ><a class="" href="calendar.html">Calendar</a
+          ><a href="bookings.html">Bookings</a><a class="" href="parents.html">Parent Hub</a
+          ><a class="" href="contact.html">Contact</a
+          ><a class="nav-join" href="join.html">Join Us</a>
+        </nav>
+      </div>
+    </header>
+    <section class="page-hero">
+      <div class="container">
+        <p class="kicker">49th Cork · Quartermaster</p>
+        <h1>Gear Store</h1>
+        <p>Check Group gear out and back in, and see what’s out right now.</p>
+      </div>
+    </section>
+    <main class="content">
+      <div class="container">
+        <p id="gearNotice" class="gear-notice" role="status" aria-live="polite" hidden></p>
+
+        <!-- CURRENTLY OUT -->
+        <section class="gear-block" id="out-now">
+          <p class="kicker">Out right now</p>
+          <h2>Gear that’s checked out</h2>
+          <p>
+            Bringing something back? Find it below and press
+            <strong>Check in</strong>. Anything past its return date is
+            marked overdue.
+          </p>
+          <div class="table-wrap">
+            <table class="times-table gear-table">
+              <thead>
+                <tr><th>Item</th><th>Who</th><th>Out</th><th>Due back</th><th></th></tr>
+              </thead>
+              <tbody id="gearOutBody"></tbody>
+            </table>
+          </div>
+          <p id="gearOutEmpty" class="gear-empty" hidden>Everything is in the store. Nothing is checked out.</p>
+
+          <!-- CHECK IN PANEL -->
+          <div id="gearInPanel" class="gear-panel" hidden>
+            <h3>Check gear in</h3>
+            <p id="gearInSummary"></p>
+            <form id="gearInForm" class="gear-form">
+              <div class="form-row">
+                <div class="field">
+                  <label for="returnBy">Your name *</label>
+                  <input id="returnBy" name="returnedBy" autocomplete="name" required />
+                </div>
+                <div class="field">
+                  <label for="returnCondition">Condition *</label>
+                  <select id="returnCondition" name="condition" required></select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="returnNotes">Anything the Quartermaster should know?</label>
+                <textarea id="returnNotes" name="notes" rows="2" placeholder="e.g. one tent peg missing, pole needs taping"></textarea>
+              </div>
+              <div class="field gear-code-field" hidden>
+                <label for="returnCode">Group code *</label>
+                <input id="returnCode" name="code" autocomplete="off" />
+              </div>
+              <div class="gear-actions">
+                <button class="button" type="submit">Check in →</button>
+                <button class="gear-link-btn" type="button" id="gearInCancel">Cancel</button>
+              </div>
+              <p id="gearInMsg" class="gear-msg" aria-live="polite"></p>
+            </form>
+          </div>
+        </section>
+
+        <!-- CHECK OUT -->
+        <section class="gear-block gear-split" id="check-out">
+          <div>
+            <p class="kicker">Borrow gear</p>
+            <h2>Check gear out</h2>
+            <form id="gearOutForm" class="gear-form">
+              <div class="form-row">
+                <div class="field">
+                  <label for="gearItem">Item *</label>
+                  <select id="gearItem" name="item" required>
+                    <option value="">Select an item</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="gearQty">How many? *</label>
+                  <input id="gearQty" name="quantity" type="number" min="1" max="200" value="1" required />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="gearBorrower">Your name *</label>
+                  <input id="gearBorrower" name="borrower" autocomplete="name" required />
+                </div>
+                <div class="field">
+                  <label for="gearSection">Section *</label>
+                  <select id="gearSection" name="section" required>
+                    <option value="">Select a section</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="gearContact">Phone or email *</label>
+                  <input id="gearContact" name="contact" autocomplete="tel" required />
+                </div>
+                <div class="field">
+                  <label for="gearDue">Back by *</label>
+                  <input id="gearDue" name="dueBack" type="date" required />
+                </div>
+              </div>
+              <div class="field">
+                <label for="gearNotes">What’s it for? (optional)</label>
+                <textarea id="gearNotes" name="notes" rows="2" placeholder="e.g. Cub overnight, Patrol hike"></textarea>
+              </div>
+              <div class="field gear-code-field" hidden>
+                <label for="gearCode">Group code *</label>
+                <input id="gearCode" name="code" autocomplete="off" />
+              </div>
+              <button class="button" type="submit">Check out →</button>
+              <p id="gearOutMsg" class="gear-msg" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <aside class="gear-rules">
+            <p class="kicker">Before you borrow</p>
+            <h3>Gear Store rules</h3>
+            <ul>
+              <li>Check everything out here, every time, so we always know where our gear is.</li>
+              <li>Count the parts (poles, pegs, lids) before you leave and when you return.</li>
+              <li>Bring tents back dry. If they come home wet, dry them out first.</li>
+              <li>Clean stoves and pots before returning them.</li>
+              <li>Tell us about damage when you check in, so it can be fixed before the next camp.</li>
+              <li>Can’t return it on time? Let your section leader know.</li>
+            </ul>
+            <p class="gear-privacy">
+              Your phone or email is only seen by leaders. Only your first
+              name and initial show on this page.
+            </p>
+          </aside>
+        </section>
+
+        <!-- STOCK -->
+        <section class="gear-block" id="stock">
+          <p class="kicker">In the store</p>
+          <h2>Gear list</h2>
+          <div class="table-wrap">
+            <table class="times-table gear-table gear-stock">
+              <thead>
+                <tr><th>Item</th><th>Type</th><th>Out</th><th>Available</th></tr>
+              </thead>
+              <tbody id="gearStockBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="assets/images/logo.png" alt="49th Cork logo" />
+            <div>
+              <h4>49th Cork Ballincollig</h4>
+              <p>Adventure, friendship and skills for life.</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h4>Find us</h4>
+          <p>
+            Scout Hall, Station Road<br />Ballincollig, Co. Cork<br />P31 EK76
+          </p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <p>
+            <a href="calendar.html">Group Calendar</a><br /><a
+              href="events.html"
+              >News</a
+            ><br /><a href="parents.html">Parent Hub</a><br /><a href="bookings.html">Bookings</a><br /><a href="swap.html">Gear Swap</a><br /><a href="gear.html">Gear Store</a><br /><a
+              href="join.html"
+              >Join Us</a
+            ><br /><a
+              href="https://www.instagram.com/49th.ballincollig.scout.group/"
+              >Instagram</a
+            >
+          </p>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        © 49th Cork Ballincollig Scout Group · Scouting in Ballincollig since
+        1975
+      </div>
+    </footer>
+    <script src="assets/js/gear.js?v=20261211"></script>
+    <script src="assets/js/site.js"></script>
+  </body>
+</html>
