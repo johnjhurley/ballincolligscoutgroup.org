@@ -11,8 +11,13 @@
  *        Execute as: Me    Who has access: Anyone
  *   4. Copy the Web app URL into assets/js/gear.js (GEAR_API_URL).
  *
- * Optional: to require a Group code, open Project Settings > Script
- * properties and add GROUP_CODE with the code you share with members.
+ * Script properties (Project Settings > Script properties):
+ *   INVENTORY_SHEET_ID  The ID of the QM inventory Google Sheet (the long code
+ *                       in its web address). The gear list is read from it:
+ *                       the first tab with "Name", "Quantity" and "Category"
+ *                       column headings. Leave unset to use the "Gear" tab.
+ *   GROUP_CODE          Optional. A code members must enter to see and use
+ *                       the Gear Store.
  */
 
 var LOG_SHEET = 'Movements';
@@ -77,6 +82,10 @@ function ensureSheets_() {
 
 function doGet(e) {
   try {
+    var code = e && e.parameter ? e.parameter.code : '';
+    if (groupCode_() && !codeOk_(code)) {
+      return json_({ ok: true, locked: true, codeRequired: true, badCode: !!code });
+    }
     return json_(getStatus_());
   } catch (err) {
     return json_({ ok: false, error: String(err && err.message || err) });
@@ -205,16 +214,15 @@ function getStatus_() {
 
 function stock_(sheets) {
   var stock = {};
-  var rows = sheets.items.getDataRange().getValues();
-  for (var i = 1; i < rows.length; i++) {
-    var name = String(rows[i][0] || '').trim();
-    if (!name) continue;
-    var t = rows[i][2];
-    var total = (t === '' || t === null || isNaN(Number(t))) ? null : Number(t);
-    stock[name.toLowerCase()] = {
-      name: name, category: String(rows[i][1] || 'Other').trim() || 'Other',
-      total: total, out: 0, listed: true
-    };
+  var list = inventoryItems_() || gearTabItems_(sheets);
+  for (var i = 0; i < list.length; i++) {
+    var it = list[i];
+    var key = it.name.toLowerCase();
+    if (stock[key]) {
+      if (it.total !== null) stock[key].total = (stock[key].total || 0) + it.total;
+      continue;
+    }
+    stock[key] = { name: it.name, category: it.category, total: it.total, out: 0, listed: true };
   }
   var log = sheets.log.getDataRange().getValues();
   for (var r = 1; r < log.length; r++) {
@@ -226,15 +234,63 @@ function stock_(sheets) {
   return stock;
 }
 
+/* ---------- Gear list sources ---------- */
+
+// Items from the "Gear" tab of this spreadsheet: Item | Category | Total quantity
+function gearTabItems_(sheets) {
+  var out = [];
+  var rows = sheets.items.getDataRange().getValues();
+  for (var i = 1; i < rows.length; i++) {
+    var name = String(rows[i][0] || '').trim();
+    if (!name) continue;
+    out.push({ name: name, category: String(rows[i][1] || '').trim() || 'Other', total: qty_(rows[i][2]) });
+  }
+  return out;
+}
+
+// Items from the QM inventory sheet named in the INVENTORY_SHEET_ID property.
+// Finds the header row containing Name, Quantity and Category on any tab.
+function inventoryItems_() {
+  var id = String(PropertiesService.getScriptProperties().getProperty('INVENTORY_SHEET_ID') || '').trim();
+  if (!id) return null;
+  var tabs = SpreadsheetApp.openById(id).getSheets();
+  for (var t = 0; t < tabs.length; t++) {
+    var rows = tabs[t].getDataRange().getValues();
+    for (var h = 0; h < Math.min(rows.length, 30); h++) {
+      var head = rows[h].map(function (c) { return String(c).trim().toLowerCase(); });
+      var cName = head.indexOf('name'), cQty = head.indexOf('quantity'), cCat = head.indexOf('category');
+      if (cName < 0 || cQty < 0 || cCat < 0) continue;
+      var out = [];
+      for (var r = h + 1; r < rows.length; r++) {
+        var name = String(rows[r][cName] || '').trim();
+        if (!name) continue;
+        out.push({ name: name, category: String(rows[r][cCat] || '').trim() || 'Other', total: qty_(rows[r][cQty]) });
+      }
+      return out;
+    }
+  }
+  throw new Error('Could not find Name, Quantity and Category columns in the inventory sheet.');
+}
+
+function qty_(v) {
+  if (v === '' || v === null || v === undefined) return null;
+  var n = Number(v);
+  return isNaN(n) ? null : n;
+}
+
 /* ---------- Helpers ---------- */
 
 function groupCode_() {
   return String(PropertiesService.getScriptProperties().getProperty('GROUP_CODE') || '').trim();
 }
 
-function checkCode_(code) {
+function codeOk_(code) {
   var expected = groupCode_();
-  if (expected && String(code || '').trim().toLowerCase() !== expected.toLowerCase()) {
+  return !expected || String(code || '').trim().toLowerCase() === expected.toLowerCase();
+}
+
+function checkCode_(code) {
+  if (!codeOk_(code)) {
     throw new Error('The Group code is not right. Ask a leader for the code.');
   }
 }

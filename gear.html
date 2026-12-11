@@ -59,6 +59,22 @@
       <div class="container">
         <p id="gearNotice" class="gear-notice" role="status" aria-live="polite" hidden></p>
 
+        <!-- GROUP CODE GATE (shown only if the Group sets a code) -->
+        <section id="gearGate" class="gear-gate" hidden>
+          <h2>Enter the Group code</h2>
+          <p>The Gear Store is for 49th Cork members. Ask a leader for the code.</p>
+          <form id="gearGateForm" class="gear-form gear-gate-form">
+            <div class="field">
+              <label for="gearGateCode">Group code</label>
+              <input id="gearGateCode" name="code" autocomplete="off" required />
+            </div>
+            <button class="button" type="submit">Open Gear Store →</button>
+            <p id="gearGateMsg" class="gear-msg" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <div id="gearMain">
+
         <!-- CURRENTLY OUT -->
         <section class="gear-block" id="out-now">
           <p class="kicker">Out right now</p>
@@ -96,10 +112,6 @@
               <div class="field">
                 <label for="returnNotes">Anything the Quartermaster should know?</label>
                 <textarea id="returnNotes" name="notes" rows="2" placeholder="e.g. one tent peg missing, pole needs taping"></textarea>
-              </div>
-              <div class="field gear-code-field" hidden>
-                <label for="returnCode">Group code *</label>
-                <input id="returnCode" name="code" autocomplete="off" />
               </div>
               <div class="gear-actions">
                 <button class="button" type="submit">Check in →</button>
@@ -154,10 +166,6 @@
                 <label for="gearNotes">What’s it for? (optional)</label>
                 <textarea id="gearNotes" name="notes" rows="2" placeholder="e.g. Cub overnight, Patrol hike"></textarea>
               </div>
-              <div class="field gear-code-field" hidden>
-                <label for="gearCode">Group code *</label>
-                <input id="gearCode" name="code" autocomplete="off" />
-              </div>
               <button class="button" type="submit">Check out →</button>
               <p id="gearOutMsg" class="gear-msg" aria-live="polite"></p>
             </form>
@@ -194,6 +202,7 @@
             </table>
           </div>
         </section>
+        </div>
       </div>
     </main>
     <footer class="footer">

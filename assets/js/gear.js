@@ -23,7 +23,13 @@ const GEAR_API_URL = "";
   const inSummary = $("gearInSummary");
   const outMsg = $("gearOutMsg");
   const inMsg = $("gearInMsg");
-  const codeFields = document.querySelectorAll(".gear-code-field");
+  const gate = $("gearGate");
+  const gateForm = $("gearGateForm");
+  const gateMsg = $("gearGateMsg");
+  const main = $("gearMain");
+  const CODE_KEY = "49thGearCode";
+  let groupCode = "";
+  try { groupCode = localStorage.getItem(CODE_KEY) || ""; } catch (e) {}
 
   if (!outForm) return;
 
@@ -86,12 +92,6 @@ const GEAR_API_URL = "";
 
   function render(data) {
     state = data;
-
-    codeFields.forEach((f) => {
-      f.hidden = !data.codeRequired;
-      const input = f.querySelector("input");
-      if (input) input.required = !!data.codeRequired;
-    });
 
     fillSelect(sectionSelect, data.sections || [], "Select a section");
     fillSelect(conditionSelect, data.conditions || [], "Select condition");
@@ -171,19 +171,40 @@ const GEAR_API_URL = "";
   });
 
   async function api(payload) {
+    if (payload) payload.code = groupCode;
+    const url = payload ? GEAR_API_URL : GEAR_API_URL + "?code=" + encodeURIComponent(groupCode);
     const opts = payload
       ? { method: "POST", body: JSON.stringify(payload) } // text/plain: no CORS preflight
       : { method: "GET" };
-    const res = await fetch(GEAR_API_URL, opts);
+    const res = await fetch(url, opts);
     const data = await res.json();
     if (!data.ok) throw new Error(data.error || "Something went wrong.");
     return data;
   }
 
+  function showGate(bad) {
+    gate.hidden = false;
+    main.hidden = true;
+    showNotice("");
+    setMsg(gateMsg, bad ? "That code is not right. Ask a leader for the code." : "", bad ? "error" : "");
+    $("gearGateCode").focus();
+  }
+
+  gateForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    groupCode = $("gearGateCode").value.trim();
+    try { localStorage.setItem(CODE_KEY, groupCode); } catch (err) {}
+    load();
+  });
+
   async function load() {
     showNotice("Loading gear…");
     try {
-      render(await api());
+      const data = await api();
+      if (data.locked) return showGate(data.badCode);
+      gate.hidden = true;
+      main.hidden = false;
+      render(data);
       showNotice("");
     } catch (err) {
       showNotice("Could not load the gear list. Check your connection and refresh the page.", "error");
@@ -203,7 +224,6 @@ const GEAR_API_URL = "";
     try {
       const data = await api({
         action: "checkout",
-        code: f.get("code"),
         item: f.get("item"),
         quantity: f.get("quantity"),
         borrower: f.get("borrower"),
@@ -214,10 +234,7 @@ const GEAR_API_URL = "";
       });
       render(data);
       lock(outForm, false);
-      const code = $("gearCode").value;
       outForm.reset();
-      $("gearCode").value = code;
-      $("returnCode").value = code;
       setMsg(outMsg, data.message, "ok");
     } catch (err) {
       lock(outForm, false);
@@ -234,7 +251,6 @@ const GEAR_API_URL = "";
     try {
       const data = await api({
         action: "checkin",
-        code: f.get("code"),
         id: returning.id,
         returnedBy: f.get("returnedBy"),
         condition: f.get("condition"),
@@ -242,9 +258,7 @@ const GEAR_API_URL = "";
       });
       render(data);
       lock(inForm, false);
-      const code = $("returnCode").value;
       inForm.reset();
-      $("returnCode").value = code;
       inPanel.hidden = true;
       returning = null;
       setMsg(outMsg, "");
