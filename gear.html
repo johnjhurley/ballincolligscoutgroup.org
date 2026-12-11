@@ -59,19 +59,28 @@
       <div class="container">
         <p id="gearNotice" class="gear-notice" role="status" aria-live="polite" hidden></p>
 
-        <!-- GROUP CODE GATE (shown only if the Group sets a code) -->
+        <!-- SIGN IN -->
         <section id="gearGate" class="gear-gate" hidden>
-          <h2>Enter the Group code</h2>
-          <p>The Gear Store is for 49th Cork members. Ask a leader for the code.</p>
+          <h2>Sign in</h2>
+          <p>The Gear Store is for 49th Cork members. Ask a leader if you need a username and password.</p>
           <form id="gearGateForm" class="gear-form gear-gate-form">
             <div class="field">
-              <label for="gearGateCode">Group code</label>
-              <input id="gearGateCode" name="code" autocomplete="off" required />
+              <label for="gearUser">Username</label>
+              <input id="gearUser" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required />
             </div>
-            <button class="button" type="submit">Open Gear Store →</button>
+            <div class="field">
+              <label for="gearPass">Password</label>
+              <input id="gearPass" name="password" type="password" autocomplete="current-password" required />
+            </div>
+            <button class="button" type="submit">Sign in →</button>
             <p id="gearGateMsg" class="gear-msg" aria-live="polite"></p>
           </form>
         </section>
+
+        <p id="gearUserBar" class="gear-userbar" hidden>
+          Signed in as <strong id="gearUserName"></strong> ·
+          <button type="button" class="gear-link-btn" id="gearSignOut">Sign out</button>
+        </p>
 
         <div id="gearMain">
 
@@ -183,8 +192,8 @@
               <li>Can’t return it on time? Let your section leader know.</li>
             </ul>
             <p class="gear-privacy">
-              Your phone or email is only seen by leaders. Only your first
-              name and initial show on this page.
+              Your phone or email is only seen by leaders. Other members see
+              only your first name and initial.
             </p>
           </aside>
         </section>
