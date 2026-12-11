@@ -2332,3 +2332,15 @@ img {
     display: table-cell;
   }
 }
+
+.gear-gate {
+  max-width: 480px;
+  margin: 0 auto 64px;
+  padding: 32px;
+  border-radius: 12px;
+  background: #f5f8f5;
+}
+
+.gear-gate h2 {
+  margin-top: 0;
+}
