@@ -94,5 +94,13 @@ window.groupEvents = [
         type: "Cubs",
         location: "",
         description: ""
+    },
+    {
+        date: "2027-01-15",
+        endDate: "2027-01-15",
+        title: "12 Days of Christmas Draw",
+        type: "Group",
+        location: "Scouting Ireland National Office",
+        description: "Scouting Ireland's annual 12 Days of Christmas fundraising draw. Tickets are available from our members, and money raised supports 49th Cork. Draw date to be confirmed (usually mid-January). Results will be published on scouts.ie."
     }
 ];
