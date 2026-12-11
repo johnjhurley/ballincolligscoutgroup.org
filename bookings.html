@@ -197,6 +197,45 @@
         <!-- BOOKING CONTENT -->
 
         <main class="booking-content">
+            <!-- BOOKING CALENDAR -->
+
+            <section class="container booking-calendar-section" id="availability">
+                <p class="kicker">Check availability</p>
+                <h2>Booking Calendar</h2>
+                <p>
+                    See when the Scout Hall, Community Bus, Trailer and
+                    equipment are already booked, then send your request
+                    using the form below.
+                </p>
+
+                <!--
+                    TO CONNECT THE CALENDAR: paste the Google Calendar embed
+                    URL (Settings > the calendar > Integrate calendar >
+                    "Embed code", the part inside src="...") into
+                    data-calendar-src below. The calendar must be public.
+                -->
+                <div
+                    class="booking-calendar"
+                    id="bookingCalendar"
+                    data-calendar-src=""
+                >
+                    <div class="booking-calendar-placeholder">
+                        <p>
+                            <strong>The booking calendar is coming soon.</strong>
+                        </p>
+                        <p>
+                            In the meantime, send a booking request below
+                            and we’ll confirm availability with you.
+                        </p>
+                    </div>
+                </div>
+                <p class="booking-calendar-link" id="bookingCalendarLink" hidden>
+                    <a class="text-link" href="#" target="_blank" rel="noopener">
+                        Open the booking calendar in a new tab →
+                    </a>
+                </p>
+            </section>
+
             <div class="container booking-layout">
 
                 <!-- BOOKING FORM -->
@@ -418,6 +457,11 @@
                     <h3>Before You Book</h3>
 
                     <p>
+                        <a class="text-link" href="#availability">Check the booking calendar</a>
+                        for dates that are already taken.
+                    </p>
+
+                    <p>
                         Our Scout Hall, Community Bus, Trailer and equipment
                         are available for approved bookings.
                     </p>
@@ -559,6 +603,30 @@
             })();
         </script>
 
+        <script>
+            /* Booking calendar: show the Google Calendar if a link is set */
+            (function () {
+                const box = document.getElementById("bookingCalendar");
+                if (!box) return;
+                let src = (box.dataset.calendarSrc || "").trim();
+                if (!src) return;
+
+                const iframe = document.createElement("iframe");
+                iframe.src = src;
+                iframe.title = "49th Cork Ballincollig Scout Group booking calendar";
+                iframe.loading = "lazy";
+                iframe.setAttribute("frameborder", "0");
+                iframe.setAttribute("scrolling", "no");
+                box.innerHTML = "";
+                box.appendChild(iframe);
+
+                const linkWrap = document.getElementById("bookingCalendarLink");
+                if (linkWrap) {
+                    linkWrap.querySelector("a").href = src;
+                    linkWrap.hidden = false;
+                }
+            })();
+        </script>
         <script src="assets/js/site.js"></script>
     </body>
 </html>
