@@ -2096,3 +2096,7 @@ img {
   font-size: 13px;
   color: #666;
 }
+
+.swap-notes li {
+  margin-bottom: 6px;
+}
