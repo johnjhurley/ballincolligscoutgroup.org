@@ -27,9 +27,11 @@ const GEAR_API_URL = "";
   const gateForm = $("gearGateForm");
   const gateMsg = $("gearGateMsg");
   const main = $("gearMain");
-  const CODE_KEY = "49thGearCode";
-  let groupCode = "";
-  try { groupCode = localStorage.getItem(CODE_KEY) || ""; } catch (e) {}
+  const userBar = $("gearUserBar");
+  const TOKEN_KEY = "49thGearToken";
+  let token = "";
+  let user = null;
+  try { token = sessionStorage.getItem(TOKEN_KEY) || ""; } catch (e) {}
 
   if (!outForm) return;
 
@@ -161,6 +163,7 @@ const GEAR_API_URL = "";
     setMsg(inMsg, "");
     inPanel.hidden = false;
     inPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    prefill();
     $("returnBy").focus();
   }
 
@@ -170,43 +173,104 @@ const GEAR_API_URL = "";
     inPanel.hidden = true;
   });
 
+  class AuthError extends Error {}
+
+  // All requests are POSTs (text/plain, so no CORS preflight) carrying the sign-in token.
   async function api(payload) {
-    if (payload) payload.code = groupCode;
-    const url = payload ? GEAR_API_URL : GEAR_API_URL + "?code=" + encodeURIComponent(groupCode);
-    const opts = payload
-      ? { method: "POST", body: JSON.stringify(payload) } // text/plain: no CORS preflight
-      : { method: "GET" };
-    const res = await fetch(url, opts);
+    payload.token = token;
+    const res = await fetch(GEAR_API_URL, { method: "POST", body: JSON.stringify(payload) });
     const data = await res.json();
-    if (!data.ok) throw new Error(data.error || "Something went wrong.");
+    if (!data.ok) {
+      if (data.auth) throw new AuthError(data.error || "Please sign in.");
+      throw new Error(data.error || "Something went wrong.");
+    }
     return data;
   }
 
-  function showGate(bad) {
-    gate.hidden = false;
-    main.hidden = true;
-    showNotice("");
-    setMsg(gateMsg, bad ? "That code is not right. Ask a leader for the code." : "", bad ? "error" : "");
-    $("gearGateCode").focus();
+  function setToken(t) {
+    token = t || "";
+    try {
+      if (token) sessionStorage.setItem(TOKEN_KEY, token);
+      else sessionStorage.removeItem(TOKEN_KEY);
+    } catch (e) {}
   }
 
-  gateForm.addEventListener("submit", (e) => {
+  function showGate(message) {
+    setToken("");
+    user = null;
+    gate.hidden = false;
+    main.hidden = true;
+    userBar.hidden = true;
+    showNotice("");
+    setMsg(gateMsg, message || "", message ? "error" : "");
+    $("gearUser").focus();
+  }
+
+  function handleError(err, msgEl) {
+    if (err instanceof AuthError) return showGate("Your sign-in has expired. Please sign in again.");
+    setMsg(msgEl, err.message, "error");
+  }
+
+  gateForm.addEventListener("submit", async (e) => {
     e.preventDefault();
-    groupCode = $("gearGateCode").value.trim();
-    try { localStorage.setItem(CODE_KEY, groupCode); } catch (err) {}
-    load();
+    lock(gateForm, true);
+    setMsg(gateMsg, "Signing in…");
+    try {
+      const res = await fetch(GEAR_API_URL, {
+        method: "POST",
+        body: JSON.stringify({
+          action: "login",
+          username: $("gearUser").value.trim(),
+          password: $("gearPass").value,
+        }),
+      });
+      const data = await res.json();
+      lock(gateForm, false);
+      if (!data.ok) {
+        $("gearPass").value = "";
+        return setMsg(gateMsg, data.error || "Could not sign in.", "error");
+      }
+      setToken(data.token);
+      gateForm.reset();
+      setMsg(gateMsg, "");
+      load();
+    } catch (err) {
+      lock(gateForm, false);
+      setMsg(gateMsg, "Could not reach the Gear Store. Check your connection and try again.", "error");
+    }
   });
 
+  $("gearSignOut").addEventListener("click", async () => {
+    const t = token;
+    showGate("");
+    setMsg(gateMsg, "You have signed out.", "ok");
+    try {
+      await fetch(GEAR_API_URL, { method: "POST", body: JSON.stringify({ action: "logout", token: t }) });
+    } catch (e) {}
+  });
+
+  function prefill() {
+    if (!user) return;
+    if (!$("gearBorrower").value) $("gearBorrower").value = user.name;
+    if (!sectionSelect.value && user.section) sectionSelect.value = user.section;
+    if (!$("returnBy").value) $("returnBy").value = user.name;
+  }
+
   async function load() {
+    if (!token) return showGate("");
     showNotice("Loading gear…");
     try {
-      const data = await api();
-      if (data.locked) return showGate(data.badCode);
+      const data = await api({ action: "status" });
+      user = data.user;
       gate.hidden = true;
       main.hidden = false;
+      userBar.hidden = false;
+      $("gearUserName").textContent = user.name;
       render(data);
+      prefill();
       showNotice("");
     } catch (err) {
+      if (err instanceof AuthError) return showGate("");
       showNotice("Could not load the gear list. Check your connection and refresh the page.", "error");
     }
   }
@@ -235,10 +299,11 @@ const GEAR_API_URL = "";
       render(data);
       lock(outForm, false);
       outForm.reset();
+      prefill();
       setMsg(outMsg, data.message, "ok");
     } catch (err) {
       lock(outForm, false);
-      setMsg(outMsg, err.message, "error");
+      handleError(err, outMsg);
     }
   });
 
@@ -259,6 +324,7 @@ const GEAR_API_URL = "";
       render(data);
       lock(inForm, false);
       inForm.reset();
+      prefill();
       inPanel.hidden = true;
       returning = null;
       setMsg(outMsg, "");
@@ -266,7 +332,7 @@ const GEAR_API_URL = "";
       notice.scrollIntoView({ behavior: "smooth", block: "center" });
     } catch (err) {
       lock(inForm, false);
-      setMsg(inMsg, err.message, "error");
+      handleError(err, inMsg);
     }
   });
 

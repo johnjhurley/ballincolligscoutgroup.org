@@ -2344,3 +2344,10 @@ img {
 .gear-gate h2 {
   margin-top: 0;
 }
+
+.gear-userbar {
+  margin: -16px 0 32px;
+  text-align: right;
+  font-size: 14px;
+  color: #555;
+}

@@ -16,12 +16,13 @@ page talks to. Do this once, signed in to the Group's Google account.
    access to your spreadsheets: the script writes to this Sheet and reads the
    QM inventory, nothing else.
 
-Back in the Sheet you now have two tabs:
+Back in the Sheet you now have three tabs:
 
 - **Movements**: every check-out and check-in. Leaders can see names, phone
   numbers and condition notes here. Don't rename the columns.
 - **Gear**: a starter gear list. It is only used if you don't link the QM
   inventory (step 2).
+- **Users**: the people who can sign in (step 5).
 
 ## 2. Link the QM inventory as the gear list
 
@@ -60,20 +61,37 @@ Open `assets/js/gear.js` and paste the URL between the quotes:
 const GEAR_API_URL = "https://script.google.com/macros/s/.../exec";
 ```
 
-Commit and publish the site. The Gear Store page will start working.
+Commit and publish the site. The Gear Store page will ask people to sign in.
 
-## Recommended: require a Group code
+## 5. Add the people who can sign in
 
-The website is public. Without a code, anyone could see the gear list and who
-has gear out, and could make entries. To keep the Gear Store to members:
+Everyone needs a username and password to see or use the Gear Store. Nothing
+(gear list, who has what, or the forms) works without signing in.
 
-1. In Apps Script, open **Project Settings** (the cog on the left).
-2. Under **Script properties**, add a property named `GROUP_CODE` with a code
-   you share with members, for example at meetings or in the parents' group.
+On the **Users** tab of the Gear Store Sheet, add one row per person:
 
-The page then asks for the code before showing anything. Each phone or computer
-remembers it. Change the code at any time the same way; everyone will be asked
-for the new one.
+| Username | Password | Name | Section | Active | Last sign-in |
+| --- | --- | --- | --- | --- | --- |
+| cillian | (type a password) | Cillian O'Toole | Leaders | Yes | (filled in automatically) |
+
+- **Username**: one word, no spaces. Capital letters don't matter.
+- **Password**: type it in. The first time that person signs in, the script
+  replaces it with a scrambled (hashed) version, so the real password is never
+  left in the Sheet. To scramble all new passwords straight away, use the
+  **Gear Store → Secure passwords now** menu in the Sheet (reload the Sheet if
+  you don't see the menu).
+- **Name** and **Section**: filled in for them on the check-out form.
+  Section must be one of Beavers, Cubs, Scouts, Ventures, Rovers, Leaders, Other.
+- **Active**: put **No** to stop someone signing in, without deleting them.
+
+To reset a forgotten password, type a new one over the scrambled text in the
+**Password** cell and tell the person.
+
+Sign-ins last 6 hours, or until the browser is closed. After 5 wrong passwords
+for a username, that username is locked for 15 minutes.
+
+Keep the Gear Store Sheet shared with leaders only: it holds names, phone
+numbers and the Users tab.
 
 ## Changing the script later
 
@@ -82,6 +100,7 @@ choose **Version: New version** and **Deploy**. The URL stays the same.
 
 ## Privacy
 
-The public page shows only first name and initial, section and dates. Phone
-numbers and emails stay in the Sheet, which only people you share it with can
-open. Delete old rows from **Movements** when they are no longer needed.
+Only signed-in members can see the Gear Store. They see other borrowers' first
+name and initial, section and dates. Phone numbers and emails stay in the
+Sheet, which only people you share it with can open. Every check-out and
+check-in also records which username made it. Delete old rows from **Movements** when they are no longer needed.
