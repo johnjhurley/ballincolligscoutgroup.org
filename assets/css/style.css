@@ -2069,3 +2069,9 @@ img {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+.info-card .shop-link {
+  display: inline-block;
+  margin: 10px 0 6px;
+  color: var(--green);
+}
