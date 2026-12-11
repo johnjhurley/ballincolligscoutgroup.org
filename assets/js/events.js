@@ -101,6 +101,6 @@ window.groupEvents = [
         title: "12 Days of Christmas Draw",
         type: "Group",
         location: "Scouting Ireland National Office",
-        description: "Scouting Ireland's annual 12 Days of Christmas fundraising draw. Tickets are available from our members, and money raised supports 49th Cork. Draw date to be confirmed (usually mid-January). Results will be published on scouts.ie."
+        description: "Scouting Ireland's annual 12 Days of Christmas fundraising draw takes place on Friday 15 January 2027. Tickets are €2 each and are available from our members. 80% of the money raised stays with 49th Cork and 20% supports Scouting Ireland's National Scout Centres. Top prize: a week in Las Vegas for two with €3,000 spending money. Results will be published on scouts.ie."
     }
 ];
