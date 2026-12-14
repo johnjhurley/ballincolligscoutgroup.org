@@ -118,5 +118,12 @@ window.groupEvents = [
         type: "Scouts",
         location: "Cork Showgrounds (TBC)",
         description: "The All Cork Shield, a weekend camping competition for Scout Patrols from Scout Groups across Cork. Patrols are judged on their campcraft, cooking, teamwork and camp skills. Friday 23 to Sunday 25 April."
+    },
+    {
+        date: "2027-08-01",
+        title: "Phoenix Challenge 2027 (dates TBC)",
+        type: "Scouts",
+        location: "TBC",
+        description: "The Phoenix Challenge, Scouting Ireland's All-Ireland scoutcraft competition for Scout Patrols. Patrols from across the country compete on their camping and scoutcraft skills. Dates and venue to be confirmed; shown here under August for now."
     }
 ];
