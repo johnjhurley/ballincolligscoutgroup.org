@@ -125,5 +125,12 @@ window.groupEvents = [
         type: "Scouts",
         location: "TBC",
         description: "The Phoenix Challenge, Scouting Ireland's All-Ireland scoutcraft competition for Scout Patrols. Patrols from across the country compete on their camping and scoutcraft skills. Dates and venue to be confirmed; shown here under August for now."
+    },
+    {
+        date: "2027-03-01",
+        title: "Cub Qualifier – National Cub Challenge (dates TBC)",
+        type: "Cubs",
+        location: "TBC",
+        description: "County qualifier for Scouting Ireland's National Cub Challenge. Cub teams compete on their Cub skills for a place at the national event. Dates and venue to be confirmed; shown here under March for now."
     }
 ];
