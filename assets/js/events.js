@@ -110,5 +110,13 @@ window.groupEvents = [
         type: "Group",
         location: "Ballincollig",
         description: "49th Cork Group Flag Day collection on Saturday 23 and Sunday 24 January. Please support our Beavers, Cubs, Scouts, Ventures and leaders when you see them collecting. All money raised goes towards Group activities and equipment."
+    },
+    {
+        date: "2027-04-23",
+        endDate: "2027-04-25",
+        title: "All Cork Shield 2027",
+        type: "Scouts",
+        location: "Cork Showgrounds (TBC)",
+        description: "The All Cork Shield, a weekend camping competition for Scout Patrols from Scout Groups across Cork. Patrols are judged on their campcraft, cooking, teamwork and camp skills. Friday 23 to Sunday 25 April."
     }
 ];
