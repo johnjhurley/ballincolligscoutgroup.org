@@ -102,5 +102,13 @@ window.groupEvents = [
         type: "Group",
         location: "Scouting Ireland National Office",
         description: "Scouting Ireland's annual 12 Days of Christmas fundraising draw takes place on Friday 15 January 2027. Tickets are €2 each and are available from our members. 80% of the money raised stays with 49th Cork and 20% supports Scouting Ireland's National Scout Centres. Top prize: a week in Las Vegas for two with €3,000 spending money. Results will be published on scouts.ie."
+    },
+    {
+        date: "2027-01-23",
+        endDate: "2027-01-24",
+        title: "Group Flag Day",
+        type: "Group",
+        location: "Ballincollig",
+        description: "49th Cork Group Flag Day collection on Saturday 23 and Sunday 24 January. Please support our Beavers, Cubs, Scouts, Ventures and leaders when you see them collecting. All money raised goes towards Group activities and equipment."
     }
 ];
