@@ -1,12 +1,12 @@
 /**
  * Flag day sign-up: Google Apps Script behind the web page.
- * 1. Run setup() once. It creates the Settings, Slots and Bookings tabs.
+ * 1. Run setup() once. It creates the Settings, Locations and Bookings tabs.
  * 2. Deploy > New deployment > Web app. Execute as: Me. Access: Anyone.
  * The public page only ever receives a first name and initial. Full names
  * and mobiles stay in the Bookings tab.
  */
 var BOOKING_HEADERS = ['Booked at', 'Slot ID', 'Date', 'Start', 'End', 'Location', 'Child', 'Parent mobile'];
-var SLOT_HEADERS = ['Slot ID', 'Date', 'Start', 'End', 'Location', 'Places'];
+var LOCATION_HEADERS = ['ID', 'Location', 'Date', 'Start', 'End', 'Children per hour'];
 
 function setup() {
   var ss = SpreadsheetApp.getActive();
@@ -22,17 +22,17 @@ function setup() {
     ]);
     settings.setFrozenRows(1);
   }
-  if (!ss.getSheetByName('Slots')) {
-    var rows = [SLOT_HEADERS];
-    ['2027-01-23', '2027-01-24'].forEach(function (date, d) {
-      for (var h = 9; h < 17; h++) {
-        rows.push([(d ? 'SUN' : 'SAT') + '-' + pad_(h), date, pad_(h) + ':00', pad_(h + 1) + ':00', '', '4']);
-      }
-    });
-    var slots = ss.insertSheet('Slots');
-    slots.getRange('A:F').setNumberFormat('@');
-    slots.getRange(1, 1, rows.length, 6).setValues(rows);
-    slots.setFrozenRows(1);
+  if (!ss.getSheetByName('Locations')) {
+    // One row per shopping centre per day. The page splits each row into 1 hour slots.
+    var rows = [LOCATION_HEADERS];
+    for (var n = 1; n <= 3; n++) {
+      rows.push([n + '-SAT', 'Shopping centre ' + n + ' (TBC)', '2027-01-23', '09:00', '17:00', '4']);
+      rows.push([n + '-SUN', 'Shopping centre ' + n + ' (TBC)', '2027-01-24', '09:00', '17:00', '4']);
+    }
+    var locations = ss.insertSheet('Locations');
+    locations.getRange('A:F').setNumberFormat('@');
+    locations.getRange(1, 1, rows.length, 6).setValues(rows);
+    locations.setFrozenRows(1);
   }
   if (!ss.getSheetByName('Bookings')) {
     var bookings = ss.insertSheet('Bookings');
@@ -67,10 +67,14 @@ function doPost(e) {
 
     var slot = slots_().filter(function (s) { return s.id === String(body.slotId); })[0];
     if (!slot) return fail_('That slot is no longer available.');
-    var current = bookings_().filter(function (b) { return b.slotId === slot.id; });
-    if (current.some(function (b) { return b.child.toLowerCase() === child.toLowerCase() && digits_(b.mobile) === digits_(mobile); })) {
-      return fail_('This child is already booked for that slot.');
-    }
+    var all = bookings_();
+    var current = all.filter(function (b) { return b.slotId === slot.id; });
+    // A child can't be in two places at once, so check every location.
+    var clash = all.filter(function (b) {
+      return b.date === slot.date && b.start < slot.end && slot.start < b.end &&
+        b.child.toLowerCase() === child.toLowerCase() && digits_(b.mobile) === digits_(mobile);
+    })[0];
+    if (clash) return fail_('This child is already booked at that time, at ' + clash.location + '.');
     if (current.length >= slot.places) return fail_('That slot has just filled up. Pick another one.');
 
     var sheet = SpreadsheetApp.getActive().getSheetByName('Bookings');
@@ -120,16 +124,30 @@ function settings_() {
 }
 
 function slots_() {
-  return rows_('Slots').filter(function (r) { return r[0].trim() && r[1].trim(); }).map(function (r) {
-    return { id: r[0].trim(), date: r[1].trim(), start: r[2].trim(), end: r[3].trim(), location: r[4].trim(), places: parseInt(r[5], 10) || 0 };
+  var out = [];
+  rows_('Locations').forEach(function (r) {
+    var id = r[0].trim(), location = r[1].trim(), date = r[2].trim();
+    var from = minutes_(r[3]), to = minutes_(r[4]), places = parseInt(r[5], 10) || 0;
+    if (!id || !location || !/^\d{4}-\d{2}-\d{2}$/.test(date) || from === null || to === null) return;
+    for (var m = from; m < to; m += 60) {
+      out.push({ id: id + '@' + time_(m), date: date, start: time_(m), end: time_(Math.min(m + 60, to)), location: location, places: places });
+    }
   });
+  return out;
 }
 
 function bookings_() {
   return rows_('Bookings').filter(function (r) { return r[1].trim() && r[6].trim(); }).map(function (r) {
-    return { slotId: r[1].trim(), child: r[6].trim(), mobile: r[7].trim() };
+    return { slotId: r[1].trim(), date: r[2].trim(), start: r[3].trim(), end: r[4].trim(), location: r[5].trim(), child: r[6].trim(), mobile: r[7].trim() };
   });
 }
+
+function minutes_(t) {
+  var m = /^(\d{1,2}):(\d{2})$/.exec(String(t).trim());
+  return m ? Number(m[1]) * 60 + Number(m[2]) : null;
+}
+
+function time_(m) { return pad_(Math.floor(m / 60)) + ':' + pad_(m % 60); }
 
 function isOpen_(s) { return (s['Open for bookings'] || '').toLowerCase() === 'yes'; }
 

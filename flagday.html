@@ -19,6 +19,9 @@
       #signup button{font:inherit;color:inherit;cursor:pointer;min-height:48px;border:1px solid var(--line);background:#fff}
       #signup button:focus-visible,#signup input:focus-visible{outline:3px solid #58a891;outline-offset:1px}
       #signup .bk-days button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+      #signup .bk-places{display:grid;gap:8px;margin:0 0 12px}
+      #signup .bk-places button{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 14px;text-align:left}
+      #signup .bk-places button[aria-pressed=true]{border:2px solid var(--green);font-weight:700}
       #signup .bk-card{background:#fff;border:1px solid var(--line);margin-top:8px}
       #signup .bk-row{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;border:0;padding:12px 14px;text-align:left}
       #signup .bk-row:disabled{cursor:default;color:var(--muted);background:var(--cream)}
@@ -75,12 +78,13 @@
       <div class="container">
         <p class="kicker">49th Cork · Ballincollig</p>
         <h1 id="title">Flag day</h1>
-        <p>Pick a day, then a time that suits your child.</p>
+        <p>Pick a day, a shopping centre and a time that suits your child.</p>
       </div>
     </section>
     <main class="container" id="signup">
       <div id="demo" class="bk-demo" hidden>Preview with made-up bookings. Nothing entered here is saved.</div>
       <div id="days" class="bk-days"></div>
+      <div id="places" class="bk-places"></div>
       <p id="summary" class="bk-note" aria-live="polite">Loading slots…</p>
       <div id="slots"></div>
       <p id="contact" class="bk-note"></p>
@@ -129,7 +133,7 @@
 // While it is empty the page runs as a preview with sample data.
 var API_URL = '';
 
-var data = null, day = '', open = '', done = null, busy = false;
+var data = null, day = '', place = '', open = '', done = null, busy = false;
 var $ = function (id) { return document.getElementById(id); };
 function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 function shortName(n) { var p = n.trim().split(/\s+/), f = p[0].charAt(0).toUpperCase() + p[0].slice(1); return p.length > 1 ? f + ' ' + p[p.length - 1].charAt(0).toUpperCase() : f; }
@@ -141,7 +145,7 @@ function left(s) { return Math.max(0, s.places - s.names.length); }
 function sample() {
   var names = [['Aoife M', 'Cian B', 'Ella R', 'Jack D'], ['Sean K', 'Niamh O'], [], ['Lucy F', 'Adam H', 'Tom W']], slots = [];
   ['2027-01-23', '2027-01-24'].forEach(function (d, n) {
-    for (var h = 9; h < 17; h++) slots.push({ id: n + '-' + h, date: d, start: h + ':00', end: (h + 1) + ':00', location: '', places: 4, names: names[(h + n) % 4].slice() });
+    for (var c = 1; c <= 3; c++) for (var h = 9; h < 17; h++) slots.push({ id: c + '-' + n + '-' + h, date: d, start: h + ':00', end: (h + 1) + ':00', location: 'Shopping centre ' + c, places: 4, names: names[(h + n + c) % 4].slice() });
   });
   return { ok: true, title: 'Flag day', contactName: '', contactMobile: '', open: true, slots: slots };
 }
@@ -208,18 +212,28 @@ function render() {
     var b = el('button', '', dayName(d)); b.setAttribute('aria-pressed', d === day);
     b.onclick = function () { if (busy) return; day = d; open = ''; done = null; render(); }; return b;
   }));
-  var list = data.slots.filter(function (s) { return s.date === day; });
-  var gaps = list.reduce(function (n, s) { return n + left(s); }, 0);
-  $('summary').textContent = !data.open ? 'Bookings are closed.' : !day ? 'No slots yet.' : gaps ? gaps + (gaps === 1 ? ' place' : ' places') + ' still to fill on ' + dayName(day) : 'Every slot on ' + dayName(day) + ' is full. Thank you!';
+  var today = data.slots.filter(function (s) { return s.date === day; });
+  var count = function (l) { return l.reduce(function (n, s) { return n + left(s); }, 0); };
+  var centres = today.map(function (s) { return s.location; }).filter(function (c, i, a) { return a.indexOf(c) === i; });
+  if (centres.indexOf(place) < 0) place = centres[0] || '';
+  $('places').replaceChildren.apply($('places'), centres.map(function (c) {
+    var b = el('button'), n = count(today.filter(function (s) { return s.location === c; }));
+    b.append(el('span', '', c), el('span', 'bk-tag' + (n ? '' : ' bk-full'), n ? n + ' left' : 'Full'));
+    b.setAttribute('aria-pressed', c === place);
+    b.onclick = function () { if (busy) return; place = c; open = ''; done = null; render(); }; return b;
+  }));
+  var list = today.filter(function (s) { return s.location === place; });
+  var gaps = count(list);
+  $('summary').textContent = !data.open ? 'Bookings are closed.' : !day ? 'No slots yet.' : gaps ? gaps + (gaps === 1 ? ' place' : ' places') + ' still to fill at ' + place + ' on ' + dayName(day) : place + ' is full on ' + dayName(day) + '. Thank you!';
   $('slots').replaceChildren.apply($('slots'), list.map(function (s) {
     var n = left(s), card = el('div', 'bk-card'), row = el('button', 'bk-row'), info = el('span');
-    info.append(el('span', 'bk-time', slotTime(s)), el('span', 'bk-names', s.location || 'Location to be confirmed'), el('span', 'bk-names', s.names.length ? 'Booked: ' + s.names.join(', ') : 'No one booked yet'));
+    info.append(el('span', 'bk-time', slotTime(s)), el('span', 'bk-names', s.names.length ? 'Booked: ' + s.names.join(', ') : 'No one booked yet'));
     row.append(info, el('span', 'bk-tag' + (!n ? ' bk-full' : n * 2 > s.places ? ' bk-low' : ''), !n ? 'Full' : n + ' left'));
     row.disabled = !n || !data.open;
     if (!row.disabled) row.setAttribute('aria-expanded', open === s.id);
     row.onclick = function () { if (busy) return; open = open === s.id ? '' : s.id; done = null; render(); if (open) $('child').focus(); };
     card.append(row);
-    if (done && done.id === s.id) { var ok = el('p', 'bk-ok', done.name + ' is booked for ' + slotTime(s) + ', ' + dayName(s.date) + '.'); ok.setAttribute('role', 'status'); card.append(ok); }
+    if (done && done.id === s.id) { var ok = el('p', 'bk-ok', done.name + ' is booked at ' + s.location + ', ' + slotTime(s) + ', ' + dayName(s.date) + '.'); ok.setAttribute('role', 'status'); card.append(ok); }
     if (open === s.id && !row.disabled) card.append(bookingForm(s));
     return card;
   }));
