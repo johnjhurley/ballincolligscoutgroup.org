@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="robots" content="noindex,nofollow" />
-    <title>Bucket collection sign-up | 49th Cork Ballincollig Scout Group</title>
+    <title>Flag day sign-up | 49th Cork Ballincollig Scout Group</title>
     <link rel="stylesheet" href="assets/css/style.css" />
     <link rel="icon" type="image/png" href="assets/images/logo.png" />
     <link rel="apple-touch-icon" href="assets/images/logo.png" />
@@ -74,7 +74,7 @@
     <section class="page-hero">
       <div class="container">
         <p class="kicker">49th Cork · Ballincollig</p>
-        <h1 id="title">Bucket collection</h1>
+        <h1 id="title">Flag day</h1>
         <p>Pick a day, then a time that suits your child.</p>
       </div>
     </section>
@@ -143,7 +143,7 @@ function sample() {
   ['2027-01-23', '2027-01-24'].forEach(function (d, n) {
     for (var h = 9; h < 17; h++) slots.push({ id: n + '-' + h, date: d, start: h + ':00', end: (h + 1) + ':00', location: '', places: 4, names: names[(h + n) % 4].slice() });
   });
-  return { ok: true, title: 'Bucket collection', contactName: '', contactMobile: '', open: true, slots: slots };
+  return { ok: true, title: 'Flag day', contactName: '', contactMobile: '', open: true, slots: slots };
 }
 
 async function load() {
@@ -180,7 +180,7 @@ function field(form, id, label, type, hint) {
 function bookingForm(slot) {
   var f = el('form'); f.noValidate = true;
   var c = field(f, 'child', "Child's name", 'text', 'First name and initial will show on this page.');
-  var m = field(f, 'mobile', "Parent's mobile", 'tel', 'Only leaders see this. Names and numbers are deleted after the collection.');
+  var m = field(f, 'mobile', "Parent's mobile", 'tel', 'Only leaders see this. Names and numbers are deleted after the flag day.');
   var go = el('button', 'bk-go', 'Book this slot'), err = el('p', 'bk-err');
   go.type = 'submit'; err.setAttribute('role', 'alert'); f.append(go, err);
   f.onsubmit = async function (ev) {

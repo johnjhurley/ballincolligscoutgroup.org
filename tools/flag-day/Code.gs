@@ -1,5 +1,5 @@
 /**
- * Bucket collection sign-up: Google Apps Script behind the web page.
+ * Flag day sign-up: Google Apps Script behind the web page.
  * 1. Run setup() once. It creates the Settings, Slots and Bookings tabs.
  * 2. Deploy > New deployment > Web app. Execute as: Me. Access: Anyone.
  * The public page only ever receives a first name and initial. Full names
@@ -15,7 +15,7 @@ function setup() {
     settings.getRange('A:B').setNumberFormat('@');
     settings.getRange(1, 1, 5, 2).setValues([
       ['Setting', 'Value'],
-      ['Title', 'Bucket collection'],
+      ['Title', 'Flag day'],
       ['Contact name', ''],
       ['Contact mobile', ''],
       ['Open for bookings', 'Yes']
@@ -97,7 +97,7 @@ function publicData_() {
   var bookings = bookings_();
   return {
     ok: true,
-    title: s['Title'] || 'Bucket collection',
+    title: s['Title'] || 'Flag day',
     contactName: s['Contact name'] || '',
     contactMobile: s['Contact mobile'] || '',
     open: isOpen_(s),
