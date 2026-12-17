@@ -14,7 +14,7 @@ Until `API_URL` is filled in, the page is a preview with made-up bookings and sa
 
 ## Run it
 
-- Shopping centres: edit the Locations tab. Use one row per centre per day. Type over the "Shopping centre 1 (TBC)" names, delete rows you don't need, or add more.
+- Shopping centres: edit the Locations tab. Use one row per centre per day. Change names, delete rows you don't need, or add more.
   - ID: anything, but different on every row. Don't change it once that row has bookings.
   - Date as 2027-01-23, times as 09:00. The page splits the hours into 1 hour slots.
   - Children per hour: how many are needed at that centre.

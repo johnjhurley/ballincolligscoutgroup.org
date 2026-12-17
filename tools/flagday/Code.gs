@@ -25,10 +25,16 @@ function setup() {
   if (!ss.getSheetByName('Locations')) {
     // One row per shopping centre per day. The page splits each row into 1 hour slots.
     var rows = [LOCATION_HEADERS];
-    for (var n = 1; n <= 3; n++) {
-      rows.push([n + '-SAT', 'Shopping centre ' + n + ' (TBC)', '2027-01-23', '09:00', '17:00', '4']);
-      rows.push([n + '-SUN', 'Shopping centre ' + n + ' (TBC)', '2027-01-24', '09:00', '17:00', '4']);
-    }
+    [
+      ['WILTON', 'Wilton Shopping Centre'],
+      ['SUPERVALU', 'SuperValu'],
+      ['CASTLEWEST', 'Castlewest Shopping Centre'],
+      ['DOUGLASVILLAGE', 'Douglas Village Shopping Centre'],
+      ['DOUGLAS', 'Douglas Shopping Centre']
+    ].forEach(function (c) {
+      rows.push([c[0] + '-SAT', c[1], '2027-01-23', '09:00', '17:00', '4']);
+      rows.push([c[0] + '-SUN', c[1], '2027-01-24', '09:00', '17:00', '4']);
+    });
     var locations = ss.insertSheet('Locations');
     locations.getRange('A:F').setNumberFormat('@');
     locations.getRange(1, 1, rows.length, 6).setValues(rows);

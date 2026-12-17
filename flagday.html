@@ -144,8 +144,9 @@ function left(s) { return Math.max(0, s.places - s.names.length); }
 
 function sample() {
   var names = [['Aoife M', 'Cian B', 'Ella R', 'Jack D'], ['Sean K', 'Niamh O'], [], ['Lucy F', 'Adam H', 'Tom W']], slots = [];
+  var centres = ['Wilton Shopping Centre', 'SuperValu', 'Castlewest Shopping Centre', 'Douglas Village Shopping Centre', 'Douglas Shopping Centre'];
   ['2027-01-23', '2027-01-24'].forEach(function (d, n) {
-    for (var c = 1; c <= 3; c++) for (var h = 9; h < 17; h++) slots.push({ id: c + '-' + n + '-' + h, date: d, start: h + ':00', end: (h + 1) + ':00', location: 'Shopping centre ' + c, places: 4, names: names[(h + n + c) % 4].slice() });
+    centres.forEach(function (name, c) { for (var h = 9; h < 17; h++) slots.push({ id: c + '-' + n + '-' + h, date: d, start: h + ':00', end: (h + 1) + ':00', location: name, places: 4, names: names[(h + n + c) % 4].slice() }); });
   });
   return { ok: true, title: 'Flag day', contactName: '', contactMobile: '', open: true, slots: slots };
 }
