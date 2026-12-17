@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Bucket collection sign-up | 49th Cork Ballincollig Scout Group</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="icon" type="image/png" href="assets/images/logo.png" />
+    <link rel="apple-touch-icon" href="assets/images/logo.png" />
+    <!-- No Google Tag Manager here on purpose: this page shows children's names. -->
+    <style>
+      /* Scoped to #signup so nothing else on the site changes */
+      #signup{max-width:640px;padding:45px 0}
+      #signup p{margin:0}
+      #signup .bk-note{color:var(--muted);font-size:15px}
+      #signup .bk-demo{background:#fdefcf;color:#6d4600;padding:12px 14px;margin-bottom:20px;font-size:14px}
+      #signup .bk-days{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:18px 0 10px}
+      #signup button{font:inherit;color:inherit;cursor:pointer;min-height:48px;border:1px solid var(--line);background:#fff}
+      #signup button:focus-visible,#signup input:focus-visible{outline:3px solid #58a891;outline-offset:1px}
+      #signup .bk-days button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+      #signup .bk-card{background:#fff;border:1px solid var(--line);margin-top:8px}
+      #signup .bk-row{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;border:0;padding:12px 14px;text-align:left}
+      #signup .bk-row:disabled{cursor:default;color:var(--muted);background:var(--cream)}
+      #signup .bk-time{display:block;font-weight:700;font-size:17px}
+      #signup .bk-names{display:block;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+      #signup .bk-tag{flex-shrink:0;font-size:14px;padding:4px 10px;background:#e2f2e6;color:var(--green2)}
+      #signup .bk-tag.bk-low{background:#fdefcf;color:#6d4600}
+      #signup .bk-tag.bk-full{background:none;color:var(--muted)}
+      #signup form{padding:0 14px 14px}
+      #signup label{display:block;font-size:15px;font-weight:700;margin:12px 0 4px}
+      #signup input{width:100%;height:48px;font:inherit;font-size:16px;color:inherit;background:#fff;border:1px solid #858b86;padding:0 12px}
+      #signup .bk-err{color:#a32020;font-size:14px}
+      #signup .bk-ok{color:var(--green2);background:#e2f2e6;padding:10px 14px;font-size:15px}
+      #signup button.bk-go{width:100%;margin-top:14px;background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+      #signup button.bk-go:disabled{opacity:.6}
+      #signup #contact{margin-top:24px}
+      #signup #contact a{color:var(--green);text-decoration:underline}
+      #signup [hidden]{display:none!important}
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="index.html"
+          ><img src="assets/images/logo.png" alt="49th Cork logo" /><span
+            ><strong>49th Cork</strong
+            ><small>Ballincollig Scout Group</small></span
+          ></a
+        ><button class="menu-toggle" aria-label="Open menu">☰</button>
+        <nav class="nav">
+          <a class="" href="index.html">Home</a
+          ><a class="" href="about.html">About</a>
+          <div class="nav-sections">
+            <button class="sections-toggle" type="button" aria-expanded="false">
+              Sections <span aria-hidden="true">▾</span>
+            </button>
+            <div class="sections-menu">
+              <a href="beavers.html">Beavers</a>
+              <a href="cubs.html">Cubs</a>
+              <a href="scouts.html">Scouts</a>
+              <a href="ventures.html">Ventures</a>
+              <a href="rovers.html">Rovers</a>
+            </div>
+          </div>
+          <a class="" href="events.html">News</a
+          ><a class="" href="calendar.html">Calendar</a
+          ><a href="bookings.html">Bookings</a><a class="" href="parents.html">Parent Hub</a
+          ><a class="" href="contact.html">Contact</a
+          ><a class="nav-join" href="join.html">Join Us</a>
+        </nav>
+      </div>
+    </header>
+    <section class="page-hero">
+      <div class="container">
+        <p class="kicker">49th Cork · Ballincollig</p>
+        <h1 id="title">Bucket collection</h1>
+        <p>Pick a day, then a time that suits your child.</p>
+      </div>
+    </section>
+    <main class="container" id="signup">
+      <div id="demo" class="bk-demo" hidden>Preview with made-up bookings. Nothing entered here is saved.</div>
+      <div id="days" class="bk-days"></div>
+      <p id="summary" class="bk-note" aria-live="polite">Loading slots…</p>
+      <div id="slots"></div>
+      <p id="contact" class="bk-note"></p>
+    </main>
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="assets/images/logo.png" alt="49th Cork logo" />
+            <div>
+              <h4>49th Cork Ballincollig</h4>
+              <p>Adventure, friendship and skills for life.</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h4>Find us</h4>
+          <p>
+            Scout Hall, Station Road<br />Ballincollig, Co. Cork<br />P31 EK76
+          </p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <p>
+            <a href="calendar.html">Group Calendar</a><br /><a
+              href="events.html"
+              >News</a
+            ><br /><a href="parents.html">Parent Hub</a><br /><a href="bookings.html">Bookings</a><br /><a href="swap.html">Gear Swap</a><br /><a href="gear.html">Gear Store</a><br /><a
+              href="join.html"
+              >Join Us</a
+            ><br /><a
+              href="https://www.instagram.com/49th.ballincollig.scout.group/"
+              >Instagram</a
+            >
+          </p>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        © 49th Cork Ballincollig Scout Group · Scouting in Ballincollig since
+        1975
+      </div>
+    </footer>
+    <script src="assets/js/site.js"></script>
+    <script>
+// Paste the Apps Script web app URL (ending in /exec) between the quotes.
+// While it is empty the page runs as a preview with sample data.
+var API_URL = '';
+
+var data = null, day = '', open = '', done = null, busy = false;
+var $ = function (id) { return document.getElementById(id); };
+function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function shortName(n) { var p = n.trim().split(/\s+/), f = p[0].charAt(0).toUpperCase() + p[0].slice(1); return p.length > 1 ? f + ' ' + p[p.length - 1].charAt(0).toUpperCase() : f; }
+function dayName(d) { var p = d.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString('en-IE', { weekday: 'short', day: 'numeric', month: 'short' }); }
+function clock(t) { var p = t.split(':').map(Number), h = p[0] % 12 || 12; return h + (p[1] ? ':' + String(p[1]).padStart(2, '0') : '') + (p[0] < 12 ? 'am' : 'pm'); }
+function slotTime(s) { return clock(s.start) + ' to ' + clock(s.end); }
+function left(s) { return Math.max(0, s.places - s.names.length); }
+
+function sample() {
+  var names = [['Aoife M', 'Cian B', 'Ella R', 'Jack D'], ['Sean K', 'Niamh O'], [], ['Lucy F', 'Adam H', 'Tom W']], slots = [];
+  ['2027-01-23', '2027-01-24'].forEach(function (d, n) {
+    for (var h = 9; h < 17; h++) slots.push({ id: n + '-' + h, date: d, start: h + ':00', end: (h + 1) + ':00', location: '', places: 4, names: names[(h + n) % 4].slice() });
+  });
+  return { ok: true, title: 'Bucket collection', contactName: '', contactMobile: '', open: true, slots: slots };
+}
+
+async function load() {
+  if (!API_URL) { $('demo').hidden = false; data = sample(); render(); return; }
+  try {
+    var r = await (await fetch(API_URL)).json();
+    if (!r.ok) throw new Error(r.error);
+    data = r; render();
+  } catch (e) {
+    $('summary').textContent = "Couldn't load the slots. ";
+    var b = el('button', 'bk-go', 'Try again');
+    b.onclick = function () { $('summary').textContent = 'Loading slots…'; $('slots').textContent = ''; load(); };
+    $('slots').replaceChildren(b);
+  }
+}
+
+async function send(slot, child, mobile) {
+  if (!API_URL) { slot.names.push(shortName(child)); return Object.assign({}, data, { booked: shortName(child) }); }
+  // text/plain avoids a CORS preflight, which Apps Script can't answer.
+  var r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ slotId: slot.id, child: child, mobile: mobile }) });
+  return r.json();
+}
+
+function field(form, id, label, type, hint) {
+  var l = el('label', '', label), i = el('input'), e = el('p', 'bk-err');
+  l.htmlFor = id; i.id = id; i.type = type; i.maxLength = 60; i.autocomplete = type === 'tel' ? 'tel' : 'off';
+  e.id = id + '-err'; e.setAttribute('role', 'alert'); i.setAttribute('aria-describedby', e.id);
+  i.oninput = function () { e.textContent = ''; };
+  form.append(l, i, e);
+  if (hint) form.append(el('p', 'bk-note', hint));
+  return { input: i, err: e };
+}
+
+function bookingForm(slot) {
+  var f = el('form'); f.noValidate = true;
+  var c = field(f, 'child', "Child's name", 'text', 'First name and initial will show on this page.');
+  var m = field(f, 'mobile', "Parent's mobile", 'tel', 'Only leaders see this. Names and numbers are deleted after the collection.');
+  var go = el('button', 'bk-go', 'Book this slot'), err = el('p', 'bk-err');
+  go.type = 'submit'; err.setAttribute('role', 'alert'); f.append(go, err);
+  f.onsubmit = async function (ev) {
+    ev.preventDefault(); if (busy) return;
+    var name = c.input.value.replace(/\s+/g, ' ').trim(), mob = m.input.value.replace(/[\s()\-]/g, ''), bad = null;
+    if (!/^(\+|00)?\d{9,15}$/.test(mob)) { m.err.textContent = 'Enter a mobile number, like 087 123 4567'; bad = m.input; }
+    if (name.length < 2 || !/^\p{L}[\p{L}\p{M}' ’.\-]*$/u.test(name)) { c.err.textContent = "Enter your child's name, letters only"; bad = c.input; }
+    if (bad) { bad.focus(); return; }
+    busy = true; go.disabled = true; go.textContent = 'Booking…'; err.textContent = '';
+    try {
+      var r = await send(slot, name, mob);
+      if (r.ok) { data = r; done = { id: slot.id, name: r.booked }; open = ''; busy = false; render(); return; }
+      err.textContent = r.error;
+    } catch (e) { err.textContent = "Couldn't confirm the booking. Reload the page to check if the name is listed before trying again."; }
+    busy = false; go.disabled = false; go.textContent = 'Book this slot';
+  };
+  return f;
+}
+
+function render() {
+  $('title').textContent = data.title; document.title = data.title + ' sign-up';
+  var days = data.slots.map(function (s) { return s.date; }).filter(function (d, i, a) { return a.indexOf(d) === i; }).sort();
+  if (days.indexOf(day) < 0) day = days[0] || '';
+  $('days').replaceChildren.apply($('days'), days.map(function (d) {
+    var b = el('button', '', dayName(d)); b.setAttribute('aria-pressed', d === day);
+    b.onclick = function () { if (busy) return; day = d; open = ''; done = null; render(); }; return b;
+  }));
+  var list = data.slots.filter(function (s) { return s.date === day; });
+  var gaps = list.reduce(function (n, s) { return n + left(s); }, 0);
+  $('summary').textContent = !data.open ? 'Bookings are closed.' : !day ? 'No slots yet.' : gaps ? gaps + (gaps === 1 ? ' place' : ' places') + ' still to fill on ' + dayName(day) : 'Every slot on ' + dayName(day) + ' is full. Thank you!';
+  $('slots').replaceChildren.apply($('slots'), list.map(function (s) {
+    var n = left(s), card = el('div', 'bk-card'), row = el('button', 'bk-row'), info = el('span');
+    info.append(el('span', 'bk-time', slotTime(s)), el('span', 'bk-names', s.location || 'Location to be confirmed'), el('span', 'bk-names', s.names.length ? 'Booked: ' + s.names.join(', ') : 'No one booked yet'));
+    row.append(info, el('span', 'bk-tag' + (!n ? ' bk-full' : n * 2 > s.places ? ' bk-low' : ''), !n ? 'Full' : n + ' left'));
+    row.disabled = !n || !data.open;
+    if (!row.disabled) row.setAttribute('aria-expanded', open === s.id);
+    row.onclick = function () { if (busy) return; open = open === s.id ? '' : s.id; done = null; render(); if (open) $('child').focus(); };
+    card.append(row);
+    if (done && done.id === s.id) { var ok = el('p', 'bk-ok', done.name + ' is booked for ' + slotTime(s) + ', ' + dayName(s.date) + '.'); ok.setAttribute('role', 'status'); card.append(ok); }
+    if (open === s.id && !row.disabled) card.append(bookingForm(s));
+    return card;
+  }));
+  var c = $('contact'); c.textContent = '';
+  if (data.contactMobile) {
+    c.append('Need to change a booking? Text ' + (data.contactName ? data.contactName + ' on ' : ''));
+    var a = el('a', '', data.contactMobile); a.href = 'sms:' + data.contactMobile.replace(/[^\d+]/g, ''); c.append(a, '.');
+  }
+}
+load();
+</script>
+  </body>
+</html>
