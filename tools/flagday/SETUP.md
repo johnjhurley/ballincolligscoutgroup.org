@@ -1,6 +1,6 @@
 # Flag day sign-up
 
-`flag-day.html` shows the slots. Bookings are stored in a private Google Sheet through `Code.gs`.
+`flagday.html` shows the slots. Bookings are stored in a private Google Sheet through `Code.gs`.
 Until `API_URL` is filled in, the page is a preview with made-up bookings and saves nothing.
 
 ## Connect it
@@ -9,7 +9,7 @@ Until `API_URL` is filled in, the page is a preview with made-up bookings and sa
 2. Replace the code there with `Code.gs`, save, then run `setup` and approve the permission request.
 3. In the Sheet's Settings tab, add the contact name and mobile. Both show on the public page.
 4. Deploy > New deployment > Web app. Execute as: Me. Who has access: Anyone.
-5. Paste the link ending in `/exec` into `API_URL` in `flag-day.html`.
+5. Paste the link ending in `/exec` into `API_URL` in `flagday.html`.
 6. Make a test booking, check it appears in the Bookings tab, then delete that row.
 
 ## Run it
