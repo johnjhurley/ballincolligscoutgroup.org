@@ -239,7 +239,10 @@ function render() {
     return card;
   }));
   var c = $('contact'); c.textContent = '';
-  if (data.contactMobile) {
+  if (data.contactMobile && data.contactMobile.indexOf('@') !== -1) {
+    var m = el('a', '', data.contactMobile.trim()); m.href = 'mailto:' + data.contactMobile.trim();
+    c.append('Need to change a booking? Contact the Flag Day team at ', m, '.');
+  } else if (data.contactMobile) {
     c.append('Need to change a booking? Text ' + (data.contactName ? data.contactName + ' on ' : ''));
     var a = el('a', '', data.contactMobile); a.href = 'sms:' + data.contactMobile.replace(/[^\d+]/g, ''); c.append(a, '.');
   }
