@@ -106,18 +106,18 @@ window.groupEvents = [
     {
         date: "2027-01-23",
         endDate: "2027-01-24",
-        title: "Group Flag Day",
+        title: "Annual Flag Day Fundraiser",
         type: "Group",
         location: "Ballincollig",
         description: "49th Cork Group Flag Day collection on Saturday 23 and Sunday 24 January. Please support our Beavers, Cubs, Scouts, Ventures and leaders when you see them collecting. All money raised goes towards Group activities and equipment."
     },
     {
-        date: "2027-04-23",
+        date: "2027-04-22",
         endDate: "2027-04-25",
         title: "All Cork Shield 2027",
         type: "Scouts",
-        location: "Cork Showgrounds (TBC)",
-        description: "The All Cork Shield, a weekend camping competition for Scout Patrols from Scout Groups across Cork. Patrols are judged on their campcraft, cooking, teamwork and camp skills. Friday 23 to Sunday 25 April."
+        location: "Showgrounds, Cork",
+        description: "The All Cork Shield, a camping competition for Scout Patrols from Scout Groups across Cork. Patrols are judged on their campcraft, cooking, teamwork and camp skills. Thursday 22 to Sunday 25 April."
     },
     {
         date: "2027-08-01",
@@ -132,5 +132,45 @@ window.groupEvents = [
         type: "Cubs",
         location: "TBC",
         description: "County qualifier for Scouting Ireland's National Cub Challenge. Cub teams compete on their Cub skills for a place at the national event. Dates and venue to be confirmed; shown here under March for now."
+    },
+    {
+        date: "2027-01-30",
+        endDate: "2027-01-30",
+        title: "Backwoods Challenge Day",
+        type: "Group",
+        location: "Warrenscourt Woods",
+        description: ""
+    },
+    {
+        date: "2027-02-27",
+        endDate: "2027-02-27",
+        title: "Hike / Hillwalk",
+        type: "Group",
+        location: "TBC",
+        description: "Location to be confirmed."
+    },
+    {
+        date: "2027-03-13",
+        endDate: "2027-03-14",
+        title: "Shield Campcraft Training Weekend 1 (No Overnight)",
+        type: "Scouts",
+        location: "Ballincollig",
+        description: "Campcraft training for the All Cork Shield. No overnight stay."
+    },
+    {
+        date: "2027-04-10",
+        endDate: "2027-04-11",
+        title: "Shield Campcraft Training Weekend 2",
+        type: "Scouts",
+        location: "Brinny Campsite",
+        description: "Campcraft training for the All Cork Shield."
+    },
+    {
+        date: "2027-07-03",
+        endDate: "2027-07-11",
+        title: "Summer Camp (exact dates TBC)",
+        type: "Group",
+        location: "TBC",
+        description: "Starts 3 or 4 July and finishes 10 or 11 July. Exact days and location to be confirmed."
     }
 ];
