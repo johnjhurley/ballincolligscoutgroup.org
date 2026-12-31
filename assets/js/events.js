@@ -112,12 +112,12 @@ window.groupEvents = [
         description: "49th Cork Group Flag Day collection on Saturday 23 and Sunday 24 January. Please support our Beavers, Cubs, Scouts, Ventures and leaders when you see them collecting. All money raised goes towards Group activities and equipment."
     },
     {
-        date: "2027-04-22",
+        date: "2027-04-23",
         endDate: "2027-04-25",
         title: "All Cork Shield 2027",
         type: "Scouts",
         location: "Showgrounds, Cork",
-        description: "The All Cork Shield, a camping competition for Scout Patrols from Scout Groups across Cork. Patrols are judged on their campcraft, cooking, teamwork and camp skills. Thursday 22 to Sunday 25 April."
+        description: "The All Cork Shield, a camping competition for Scout Patrols from Scout Groups across Cork. Patrols are judged on their campcraft, cooking, teamwork and camp skills. Friday 23 to Sunday 25 April."
     },
     {
         date: "2027-08-01",
