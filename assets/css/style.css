@@ -117,6 +117,12 @@ img {
     font-weight: 700;
 }
 
+/* Narrow desktop: tighter gaps so every menu label stays on one line */
+@media (min-width: 921px) and (max-width: 1023px) {
+    .nav-wrap, .nav { gap: 14px; }
+    .nav > a { white-space: nowrap; }
+}
+
 .nav a:hover,
 .nav a.active {
     color: var(--green);
