@@ -107,7 +107,7 @@ window.groupEvents = [
         date: "2027-01-23",
         endDate: "2027-01-24",
         title: "Annual Flag Day Fundraiser",
-        type: "Scouts",
+        type: "Group",
         location: "Ballincollig",
         description: "49th Cork Group Flag Day collection on Saturday 23 and Sunday 24 January. Please support our Beavers, Cubs, Scouts, Ventures and leaders when you see them collecting. All money raised goes towards Group activities and equipment."
     },
