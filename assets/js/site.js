@@ -9,7 +9,8 @@ document.querySelectorAll('.sections-toggle').forEach(btn=>btn.addEventListener(
   btn.setAttribute('aria-expanded',open?'true':'false');
 }));
 document.addEventListener('click',e=>{
-  if(!e.target.closest('.nav-sections')) document.querySelectorAll('.nav-sections.open').forEach(w=>{
+  document.querySelectorAll('.nav-sections.open').forEach(w=>{
+    if(w.contains(e.target)) return;
     w.classList.remove('open');
     w.querySelector('.sections-toggle')?.setAttribute('aria-expanded','false');
   });

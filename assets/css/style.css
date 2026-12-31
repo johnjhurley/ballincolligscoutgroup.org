@@ -188,6 +188,12 @@ img {
     box-shadow: 0 12px 30px rgba(0, 0, 0, .08);
 }
 
+/* Last dropdown: open leftwards so it stays on screen */
+.nav-more .sections-menu {
+    left: auto;
+    right: -18px;
+}
+
 .nav-sections:hover .sections-menu,
 .nav-sections:focus-within .sections-menu,
 .nav-sections.open .sections-menu {
