@@ -6,7 +6,9 @@
  * and mobiles stay in the Bookings tab.
  */
 var BOOKING_HEADERS = ['Booked at', 'Slot ID', 'Date', 'Start', 'End', 'Location', 'Child', 'Parent mobile'];
-var LOCATION_HEADERS = ['ID', 'Location', 'Date', 'Start', 'End', 'Children per hour'];
+var LOCATION_HEADERS = ['ID', 'Location', 'Date', 'Start', 'End', 'Children per slot'];
+// Length of each collection slot, in minutes.
+var SLOT_MINUTES = 120;
 
 function setup() {
   var ss = SpreadsheetApp.getActive();
@@ -23,7 +25,7 @@ function setup() {
     settings.setFrozenRows(1);
   }
   if (!ss.getSheetByName('Locations')) {
-    // One row per shopping centre per day. The page splits each row into 1 hour slots.
+    // One row per shopping centre per day. The page splits each row into 2 hour slots.
     var rows = [LOCATION_HEADERS];
     [
       ['WILTON', 'Wilton Shopping Centre'],
@@ -135,8 +137,8 @@ function slots_() {
     var id = r[0].trim(), location = r[1].trim(), date = r[2].trim();
     var from = minutes_(r[3]), to = minutes_(r[4]), places = parseInt(r[5], 10) || 0;
     if (!id || !location || !/^\d{4}-\d{2}-\d{2}$/.test(date) || from === null || to === null) return;
-    for (var m = from; m < to; m += 60) {
-      out.push({ id: id + '@' + time_(m), date: date, start: time_(m), end: time_(Math.min(m + 60, to)), location: location, places: places });
+    for (var m = from; m < to; m += SLOT_MINUTES) {
+      out.push({ id: id + '@' + time_(m), date: date, start: time_(m), end: time_(Math.min(m + SLOT_MINUTES, to)), location: location, places: places });
     }
   });
   return out;
