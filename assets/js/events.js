@@ -107,7 +107,7 @@ window.groupEvents = [
         date: "2027-01-23",
         endDate: "2027-01-24",
         title: "Annual Flag Day Fundraiser",
-        type: "Group",
+        type: "Scouts",
         location: "Ballincollig",
         description: "49th Cork Group Flag Day collection on Saturday 23 and Sunday 24 January. Please support our Beavers, Cubs, Scouts, Ventures and leaders when you see them collecting. All money raised goes towards Group activities and equipment."
     },
@@ -137,7 +137,7 @@ window.groupEvents = [
         date: "2027-01-30",
         endDate: "2027-01-30",
         title: "Backwoods Challenge Day",
-        type: "Group",
+        type: "Scouts",
         location: "Warrenscourt Woods",
         description: ""
     },
@@ -145,7 +145,7 @@ window.groupEvents = [
         date: "2027-02-27",
         endDate: "2027-02-27",
         title: "Hike / Hillwalk",
-        type: "Group",
+        type: "Scouts",
         location: "TBC",
         description: "Location to be confirmed."
     },
@@ -169,7 +169,7 @@ window.groupEvents = [
         date: "2027-07-03",
         endDate: "2027-07-11",
         title: "Summer Camp (exact dates TBC)",
-        type: "Group",
+        type: "Scouts",
         location: "TBC",
         description: "Starts 3 or 4 July and finishes 10 or 11 July. Exact days and location to be confirmed."
     }
