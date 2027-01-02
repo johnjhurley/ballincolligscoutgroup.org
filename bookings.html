@@ -324,7 +324,7 @@
                                 <option value="Scout Hall">Scout Hall</option>
                                 <option value="Scout Bus">Scout Bus</option>
                                 <option value="Scout Trailer">Scout Trailer</option>
-                                <option value="Other Equipment">Other Equipment</option>
+                                <option value="Other">Other Equipment</option>
                             </select>
                         </div>
 
@@ -339,7 +339,7 @@
                                 <input
                                     id="booking-start"
                                     type="datetime-local"
-                                    name="entry.1432231507"
+                                    data-entry="entry.1432231507"
                                     required
                                 />
                             </div>
@@ -352,7 +352,7 @@
                                 <input
                                     id="booking-end"
                                     type="datetime-local"
-                                    name="entry.188425763"
+                                    data-entry="entry.188425763"
                                     required
                                 />
                             </div>
@@ -376,7 +376,7 @@
                                 <option value="Scouts">Scouts</option>
                                 <option value="Ventures">Ventures</option>
                                 <option value="Rovers">Rovers</option>
-                                <option value="Other">Other</option>
+                                <option value="__other_option__">Other</option>
                             </select>
                         </div>
 
@@ -414,6 +414,11 @@
                             name="entry.1459875934"
                             value="I have read and agree to the Community Bus Terms & Conditions."
                         />
+
+                        <!-- The Google Form has two pages. Without this, Google
+                             ignores the page 2 answers (dates, section, comments). -->
+                        <input type="hidden" name="fvv" value="1" />
+                        <input type="hidden" name="pageHistory" value="0,1" />
 
                         <p class="privacy-note">
                             Please do not include sensitive personal or medical
@@ -577,6 +582,37 @@
 
                 let submitted = false;
 
+                function setHidden(name, value) {
+                    let input = form.querySelector(
+                        'input[type="hidden"][name="' + name + '"]'
+                    );
+
+                    if (!input) {
+                        input = document.createElement("input");
+                        input.type = "hidden";
+                        input.name = name;
+                        form.appendChild(input);
+                    }
+
+                    input.value = value;
+                }
+
+                // Google Forms only accepts a date and time as five separate
+                // answers: year, month, day, hour and minute.
+                function addDateParts(id) {
+                    const field = document.getElementById(id);
+                    const parts = field.value.split(/[-T:]/);
+
+                    ["year", "month", "day", "hour", "minute"].forEach(
+                        function (part, i) {
+                            setHidden(
+                                field.dataset.entry + "_" + part,
+                                String(Number(parts[i]))
+                            );
+                        }
+                    );
+                }
+
                 form.addEventListener("submit", function (event) {
                     const start = new Date(
                         document.getElementById("booking-start").value
@@ -595,6 +631,16 @@
 
                         return;
                     }
+
+                    addDateParts("booking-start");
+                    addDateParts("booking-end");
+
+                    // "Other" section is a write-in answer on the Google Form.
+                    const section = document.getElementById("booking-section");
+                    setHidden(
+                        section.name + ".other_option_response",
+                        section.value === "__other_option__" ? "Other" : ""
+                    );
 
                     submitted = true;
 
