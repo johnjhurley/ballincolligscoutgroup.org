@@ -10,6 +10,9 @@ var SECTIONS = ['Beavers', 'Cubs', 'Scouts', 'Ventures'];
 var LOCATION_HEADERS = ['ID', 'Location', 'Date', 'Start', 'End', 'Children per slot'];
 // Length of each collection slot, in minutes.
 var SLOT_MINUTES = 120;
+// Spam limits. Generous enough for siblings and a rush of real bookings.
+var MAX_PER_MOBILE = 12;
+var MAX_PER_10_MINUTES = 40;
 
 function setup() {
   var ss = SpreadsheetApp.getActive();
@@ -75,6 +78,7 @@ function doPost(e) {
     if (SECTIONS.indexOf(section) < 0) return fail_("Choose your child's section. If you can't see that question, reload the page.");
     if (!/^(\+|00)?\d{9,15}$/.test(mobile)) return fail_('Enter a valid mobile number.');
     if (!isOpen_(settings_())) return fail_('Bookings are closed.');
+    if (!isPerson_(body.token)) return fail_("We couldn't check that you're a person. Reload the page and try again.");
 
     var slot = slots_().filter(function (s) { return s.id === String(body.slotId); })[0];
     if (!slot) return fail_('That slot is no longer available.');
@@ -87,6 +91,11 @@ function doPost(e) {
     })[0];
     if (clash) return fail_('This child is already booked at that time, at ' + clash.location + '.');
     if (current.length >= slot.places) return fail_('That slot has just filled up. Pick another one.');
+
+    if (all.filter(function (b) { return digits_(b.mobile) === digits_(mobile); }).length >= MAX_PER_MOBILE) {
+      return fail_('This mobile number already has ' + MAX_PER_MOBILE + ' bookings. Contact the Flag Day team to add more.');
+    }
+    if (tooBusy_()) return fail_('Lots of bookings are coming in right now. Try again in 10 minutes.');
 
     var sheet = SpreadsheetApp.getActive().getSheetByName('Bookings');
     // A sheet made before sections were added has no heading for them yet.
@@ -106,6 +115,40 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+}
+
+/**
+ * Cloudflare Turnstile check. Off until the secret key is added in
+ * Project Settings > Script properties, as TURNSTILE_SECRET. Once it is on,
+ * a booking that didn't come through the web page is refused.
+ */
+function isPerson_(token) {
+  var secret = PropertiesService.getScriptProperties().getProperty('TURNSTILE_SECRET');
+  if (!secret) return true;
+  if (!token) return false;
+  var res = UrlFetchApp.fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+    method: 'post', payload: { secret: secret, response: String(token) }, muteHttpExceptions: true
+  });
+  return JSON.parse(res.getContentText()).success === true;
+}
+
+// Run this once from the editor after adding TURNSTILE_SECRET. It asks Google for
+// permission to contact Cloudflare, and the log says whether the key is right.
+function testTurnstile() {
+  var res = UrlFetchApp.fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+    method: 'post', muteHttpExceptions: true,
+    payload: { secret: PropertiesService.getScriptProperties().getProperty('TURNSTILE_SECRET') || '', response: 'test' }
+  });
+  var codes = JSON.parse(res.getContentText())['error-codes'] || [];
+  console.log(codes.indexOf('invalid-input-response') >= 0 ? 'The secret key works.' : 'Problem with the secret key: ' + codes.join(', '));
+}
+
+// Counts bookings in 10 minute blocks. Called with the script lock held.
+function tooBusy_() {
+  var cache = CacheService.getScriptCache(), key = 'n' + Math.floor(Date.now() / 600000);
+  var n = Number(cache.get(key) || 0) + 1;
+  cache.put(key, String(n), 1200);
+  return n > MAX_PER_10_MINUTES;
 }
 
 function publicData_() {

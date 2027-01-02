@@ -139,6 +139,7 @@
       </div>
     </footer>
     <script src="assets/js/site.js"></script>
+    <script src="assets/js/spam-check.js?v=20270102"></script>
     <script>
 // Paste the Apps Script web app URL (ending in /exec) between the quotes.
 // While it is empty the page runs as a preview with sample data.
@@ -188,10 +189,10 @@ async function load() {
   }
 }
 
-async function send(slot, child, section, mobile) {
+async function send(slot, child, section, mobile, token) {
   if (!API_URL) { slot.booked.push(section); return data; }
   // text/plain avoids a CORS preflight, which Apps Script can't answer.
-  var r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ slotId: slot.id, child: child, section: section, mobile: mobile }) });
+  var r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ slotId: slot.id, child: child, section: section, mobile: mobile, token: token }) });
   return r.json();
 }
 
@@ -217,6 +218,7 @@ function bookingForm(slot) {
   var m = field(f, 'mobile', "Parent's mobile", 'tel', 'Only leaders see this. Names and numbers are deleted after the flag day.');
   var go = el('button', 'bk-go', 'Book this slot'), err = el('p', 'bk-err');
   go.type = 'submit'; err.setAttribute('role', 'alert'); f.append(go, err);
+  var spam = SpamCheck.attach(f);
   f.onsubmit = async function (ev) {
     ev.preventDefault(); if (busy) return;
     var name = c.input.value.replace(/\s+/g, ' ').trim(), mob = m.input.value.replace(/[\s()\-]/g, ''), bad = null;
@@ -224,13 +226,14 @@ function bookingForm(slot) {
     if (sec && !sec.input.value) { sec.err.textContent = "Choose your child's section"; bad = sec.input; }
     if (name.length < 2 || !/^\p{L}[\p{L}\p{M}' ’.\-]*$/u.test(name)) { c.err.textContent = "Enter your child's name, letters only"; bad = c.input; }
     if (bad) { bad.focus(); return; }
+    if (!spam.passes(ev)) return;
     busy = true; go.disabled = true; go.textContent = 'Booking…'; err.textContent = '';
     try {
-      var r = await send(slot, name, sec ? sec.input.value : '', mob);
+      var r = await send(slot, name, sec ? sec.input.value : '', mob, spam.token());
       if (r.ok) { data = r; done = { id: slot.id }; open = ''; busy = false; render(); return; }
       err.textContent = r.error;
     } catch (e) { err.textContent = "Couldn't confirm the booking. Try again with the same details. If it did go through, you'll see that your child is already booked."; }
-    busy = false; go.disabled = false; go.textContent = 'Book this slot';
+    spam.reset(); busy = false; go.disabled = false; go.textContent = 'Book this slot';
   };
   return f;
 }

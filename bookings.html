@@ -113,11 +113,6 @@
                 }
             }
         </style>
-        <script
-            src="https://challenges.cloudflare.com/turnstile/v0/api.js"
-            async
-            defer>
-        </script>
 
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TFGM9BR9"></script>
     <script>
@@ -569,16 +564,15 @@
         </footer>
 
         <!-- FORM SUBMISSION SCRIPT -->
-        <div
-            class="cf-turnstile"
-            data-sitekey="0x4AAAAAAF23JcH57x0J3Te-">
-        </div>
+        <script src="assets/js/spam-check.js?v=20270102"></script>
         <script>
             (function () {
                 const form = document.getElementById("bookingForm");
                 const iframe = document.getElementById("booking-form-target");
                 const success = document.getElementById("bookingSuccess");
                 const button = document.getElementById("bookingSubmit");
+
+                const spam = SpamCheck.attach(form);
 
                 let submitted = false;
 
@@ -631,6 +625,8 @@
 
                         return;
                     }
+
+                    if (!spam.passes(event)) return;
 
                     addDateParts("booking-start");
                     addDateParts("booking-end");

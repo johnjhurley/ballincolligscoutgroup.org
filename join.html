@@ -34,11 +34,6 @@
         margin-top: 4px;
       }
     </style>
-    <script
-      src="https://challenges.cloudflare.com/turnstile/v0/api.js"
-      async
-      defer>
-    </script>
 
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TFGM9BR9"></script>
     <script>
@@ -315,18 +310,17 @@
       </div>
     </footer>
     <script src="assets/js/site.js"></script>
-    <div
-      class="cf-turnstile"
-      data-sitekey="0x4AAAAAAF23JcH57x0J3Te-">
-    </div>    
+    <script src="assets/js/spam-check.js?v=20270102"></script>
     <script>
       (function () {
         const form = document.getElementById("joinForm");
         const frame = document.getElementById("join-form-target");
         const status = document.getElementById("joinStatus");
         const button = form.querySelector('button[type="submit"]');
+        const spam = SpamCheck.attach(form);
         let submitted = false;
-        form.addEventListener("submit", function () {
+        form.addEventListener("submit", function (event) {
+          if (!spam.passes(event)) return;
           submitted = true;
           button.disabled = true;
           button.textContent = "Submitting…";

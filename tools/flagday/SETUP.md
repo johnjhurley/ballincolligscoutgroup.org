@@ -32,3 +32,16 @@ The section question appears on the page once the updated script is live. Bookin
 - After the flag day: delete all rows in Bookings. The form promises parents this.
 
 Keep the Sheet private. It holds full names, sections and mobiles. The page shows only the section of each booking.
+
+## Spam checks
+
+The script limits bookings to 12 per mobile number and 40 in any 10 minutes.
+It can also refuse bookings that didn't come through the web page, using Cloudflare Turnstile:
+
+1. In Cloudflare, open Turnstile, pick the website's widget and copy its **secret key**. Keep it private. Never put it in this repository.
+2. In Apps Script, open Project Settings > Script properties and add `TURNSTILE_SECRET` with that key.
+3. Run `testTurnstile` once in the editor and allow access. The log should say "The secret key works."
+4. Only then, Deploy > Manage deployments > Edit > New version.
+
+Step 3 is needed for every update from a version without these checks, even if you leave the key out,
+because the script now needs permission to contact Cloudflare.
