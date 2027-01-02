@@ -12,6 +12,15 @@ Until `API_URL` is filled in, the page is a preview with made-up bookings and sa
 5. Paste the link ending in `/exec` into `API_URL` in `flagday.html`.
 6. Make a test booking, check it appears in the Bookings tab, then delete that row.
 
+## Update the script
+
+After `Code.gs` changes here, the live script has to be updated by hand:
+
+1. Open the Sheet, then Extensions > Apps Script. Replace all the code with the new `Code.gs` and save. Don't run `setup` again.
+2. Deploy > Manage deployments > Edit (pencil) > Version: New version > Deploy. This keeps the same `/exec` link. "New deployment" would make a different link that the page doesn't use.
+
+The section question appears on the page once the updated script is live. Bookings made before then have a blank Section: type Beavers, Cubs, Scouts or Ventures in column I to show it on the page.
+
 ## Run it
 
 - Shopping centres: edit the Locations tab. Use one row per centre per day. Change names, delete rows you don't need, or add more.
@@ -22,4 +31,4 @@ Until `API_URL` is filled in, the page is a preview with made-up bookings and sa
 - Close bookings: set "Open for bookings" to No in Settings.
 - After the flag day: delete all rows in Bookings. The form promises parents this.
 
-Keep the Sheet private. It holds full names and mobiles. The page shows only a first name and initial.
+Keep the Sheet private. It holds full names, sections and mobiles. The page shows only the section of each booking.
